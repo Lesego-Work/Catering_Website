@@ -37,20 +37,20 @@ const Navigation = () => {
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 pt-[env(safe-area-inset-top)] ${
       isScrolled ? 'bg-background/95 backdrop-blur-md shadow-elegant' : 'bg-transparent'
     }`}>
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center py-4">
+      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+        <div className="flex justify-between items-center py-3 sm:py-4">
           <button 
             onClick={scrollToTop}
-            className="font-heading text-xl md:text-2xl font-bold text-primary hover:text-warm transition-colors"
+            className="font-heading text-lg sm:text-xl md:text-2xl font-bold text-primary hover:text-warm transition-colors text-left min-w-0"
           >
             Inaya's Catering
           </button>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center gap-6 lg:gap-8">
             {navItems.map((item) => (
               <button
                 key={item.label}
@@ -62,11 +62,11 @@ const Navigation = () => {
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Button - min 44px touch target */}
           <Button
             variant="ghost"
             size="sm"
-            className="md:hidden p-2"
+            className="md:hidden p-3 min-w-[44px] min-h-[44px] shrink-0"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -76,12 +76,12 @@ const Navigation = () => {
         {/* Mobile Navigation */}
         {isMobileMenuOpen && (
           <div className="md:hidden pb-4 border-t border-border/50 mt-2">
-            <div className="flex flex-col space-y-3 pt-4">
+            <div className="flex flex-col pt-4">
               {navItems.map((item) => (
                 <button
                   key={item.label}
                   onClick={item.action}
-                  className="text-left py-2 text-foreground hover:text-warm transition-colors font-medium"
+                  className="text-left py-3 min-h-[44px] text-foreground hover:text-warm transition-colors font-medium"
                 >
                   {item.label}
                 </button>

@@ -25,36 +25,36 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-secondary/20">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4">
+    <section id="contact" className="py-12 sm:py-16 md:py-20 bg-secondary/20">
+      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+        <div className="text-center mb-10 sm:mb-16">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-3 sm:mb-4">
             Talk to Us
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-1">
             Ready to create an unforgettable culinary experience? Get in touch with us today
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 mb-8 sm:mb-12">
           {contactInfo.map((contact, index) => (
             <Card key={index} className="group hover:shadow-elegant transition-all duration-300 bg-card/80 backdrop-blur-sm border-border/50">
-              <CardHeader className="text-center">
-                <div className="mb-4 flex justify-center">
-                  <div className="p-4 rounded-full bg-warm/20 group-hover:bg-warm/30 transition-colors">
-                    <contact.icon className="w-6 h-6 text-warm-foreground" />
+              <CardHeader className="text-center p-5 sm:p-6">
+                <div className="mb-3 sm:mb-4 flex justify-center">
+                  <div className="p-3 sm:p-4 rounded-full bg-warm/20 group-hover:bg-warm/30 transition-colors">
+                    <contact.icon className="w-5 h-5 sm:w-6 sm:h-6 text-warm-foreground" />
                   </div>
                 </div>
-                <CardTitle className="font-heading text-xl text-primary">
+                <CardTitle className="font-heading text-lg sm:text-xl text-primary">
                   {contact.title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-center space-y-3">
+              <CardContent className="text-center space-y-2 sm:space-y-3 p-5 sm:p-6 pt-0">
                 {contact.details.map((detail, detailIndex) => (
                   <div key={detailIndex}>
                     <Button
                       variant="ghost"
-                      className="text-muted-foreground hover:text-primary hover:bg-warm/10 p-2 h-auto"
+                      className="text-muted-foreground hover:text-primary hover:bg-warm/10 p-3 min-h-[44px] h-auto text-sm sm:text-base break-all"
                       onClick={() => window.open(contact.action(detail), '_blank')}
                     >
                       {detail}
@@ -67,18 +67,18 @@ const Contact = () => {
         </div>
 
         {/* Banking Details */}
-        <Card className="bg-luxury text-luxury-foreground shadow-elegant max-w-md mx-auto">
-          <CardHeader className="text-center">
-            <div className="mb-4 flex justify-center">
-              <div className="p-4 rounded-full bg-luxury-foreground/10">
-                <CreditCard className="w-6 h-6 text-luxury-foreground" />
+        <Card className="bg-luxury text-luxury-foreground shadow-elegant w-full max-w-md mx-auto">
+          <CardHeader className="text-center p-5 sm:p-6">
+            <div className="mb-3 sm:mb-4 flex justify-center">
+              <div className="p-3 sm:p-4 rounded-full bg-luxury-foreground/10">
+                <CreditCard className="w-5 h-5 sm:w-6 sm:h-6 text-luxury-foreground" />
               </div>
             </div>
-            <CardTitle className="font-heading text-xl">
+            <CardTitle className="font-heading text-lg sm:text-xl">
               Payment Details
             </CardTitle>
           </CardHeader>
-          <CardContent className="text-center space-y-2">
+          <CardContent className="text-center space-y-2 sm:space-y-3 p-5 sm:p-6 pt-0 text-sm sm:text-base">
             <div className="space-y-1">
               <p className="font-semibold">Account Number</p>
               <p className="text-luxury-foreground/90">10236362933</p>

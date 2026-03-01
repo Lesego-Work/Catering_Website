@@ -3,16 +3,16 @@ import eventsImage from "@/assets/events-hero.jpg";
 
 const About = () => {
   return (
-    <section id="about" className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <section id="about" className="py-12 sm:py-16 md:py-20 bg-background">
+      <div className="container mx-auto px-4 sm:px-6 max-w-7xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="order-2 lg:order-1">
-            <h2 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-6">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-4 sm:mb-6">
               About Inaya's
             </h2>
             
-            <div className="space-y-6 text-muted-foreground leading-relaxed">
-              <p className="text-lg">
+            <div className="space-y-4 sm:space-y-6 text-muted-foreground leading-relaxed text-sm sm:text-base">
+              <p className="sm:text-lg">
                 At Inaya's Catering & Events, we believe that exceptional food brings people together. 
                 Our passion for creating unique flavours and unforgettable events has made us a trusted 
                 name in professional catering services.
@@ -31,8 +31,8 @@ const About = () => {
               </p>
             </div>
 
-            <Card className="mt-8 bg-warm/10 border-warm/20">
-              <CardContent className="p-6">
+            <Card className="mt-6 sm:mt-8 bg-warm/10 border-warm/20">
+              <CardContent className="p-4 sm:p-6">
                 <h3 className="font-heading text-xl font-semibold text-primary mb-3">
                   Our Commitment
                 </h3>
@@ -46,7 +46,7 @@ const About = () => {
           </div>
           
           <div className="order-1 lg:order-2">
-            <div className="relative">
+            <div className="relative rounded-2xl overflow-hidden">
               <img 
                 src={eventsImage} 
                 alt="Professional event setup by Inaya's Catering"
